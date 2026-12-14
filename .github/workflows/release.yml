@@ -87,8 +87,22 @@ jobs:
         with:
           fetch-depth: 0
           ref: master
-          token: ${{ secrets.RELEASE_GH_TOKEN }}
-          persist-credentials: true
+          # Use github.token for checkout and let semantic-release authenticate its own pushes.
+          persist-credentials: false
+
+      - name: Verify release token
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_GH_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::error::RELEASE_GH_TOKEN is missing or unavailable to this workflow."
+            exit 1
+          fi
+          if ! gh api --silent "repos/$GITHUB_REPOSITORY"; then
+            echo "::error::Could not verify RELEASE_GH_TOKEN. Check its expiration, repository access and the GitHub API response."
+            exit 1
+          fi
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
