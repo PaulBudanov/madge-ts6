@@ -1,15 +1,32 @@
 <p align="center">
-  <img alt="madge" src="http://pahen.github.io/madge/logo.svg" width="320">
+  <a href="https://github.com/PaulBudanov/madge-ts6"><img alt="madge-ts6" src="https://pahen.github.io/madge/logo.svg" width="320"></a>
 </p>
 
 <p align="center">
-  <img alt="Last version" src="https://img.shields.io/github/tag/pahen/madge.svg?style=flat-square" />
-  <a href="https://www.npmjs.org/package/madge">
-    <img alg="NPM Status" src="http://img.shields.io/npm/dm/madge.svg?style=flat-square" />
-  </a>
+  <a href="https://www.npmjs.com/package/madge-ts6"><img alt="npm version" src="https://img.shields.io/npm/v/madge-ts6"></a>
+  <a href="https://www.npmjs.com/package/madge-ts6"><img alt="Monthly npm downloads" src="https://img.shields.io/npm/dm/madge-ts6"></a>
+  <a href="#api"><img alt="TypeScript declarations included" src="https://img.shields.io/npm/types/madge-ts6"></a>
+  <a href="#installation"><img alt="Supported Node.js versions" src="https://img.shields.io/node/v/madge-ts6"></a>
+  <a href="https://github.com/PaulBudanov/madge-ts6/blob/master/LICENSE"><img alt="License" src="https://img.shields.io/npm/l/madge-ts6"></a>
+  <a href="https://github.com/PaulBudanov/madge-ts6/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/PaulBudanov/madge-ts6/actions/workflows/ci.yml/badge.svg?branch=master"></a>
+  <a href="https://github.com/PaulBudanov/madge-ts6/actions/workflows/security.yml"><img alt="Security checks with CodeQL and npm audit" src="https://github.com/PaulBudanov/madge-ts6/actions/workflows/security.yml/badge.svg?branch=master"></a>
+  <a href="https://socket.dev/npm/package/madge-ts6"><img alt="Socket package score" src="https://socket.dev/api/badge/npm/package/madge-ts6"></a>
 </p>
 
-**Madge** is a developer tool for generating a visual graph of your module dependencies, finding circular dependencies, and giving you other useful info. Joel Kemp's awesome [dependency-tree](https://github.com/mrjoelkemp/node-dependency-tree) is used for extracting the dependency tree.
+# madge-ts6
+
+[**madge-ts6**](https://github.com/PaulBudanov/madge-ts6) is a fork of
+[Madge](https://github.com/pahen/madge) for visualizing module dependencies
+and finding circular imports. Install `madge-ts6` from npm and use the `madge` CLI
+or the JavaScript API with TypeScript declarations.
+
+**Documentation** · [Installation](#installation) · [TypeScript 7](#local-installation-with-typescript-7) · [CLI](#cli) · [API](#api) · [Configuration](#configuration) · [Debugging](#debugging) · [FAQ](#faq)
+
+**Project** · [Repository](https://github.com/PaulBudanov/madge-ts6) · [npm](https://www.npmjs.com/package/madge-ts6) · [Changelog](https://github.com/PaulBudanov/madge-ts6/blob/master/CHANGELOG.md) · [Issues](https://github.com/PaulBudanov/madge-ts6/issues)
+
+## Features
+
+The fork uses [dependency-tree](https://github.com/dependents/node-dependency-tree) by Joel Kemp to build the module graph.
 
 - Works for JavaScript (AMD, CommonJS, and ES6 modules)
 - Also works for CSS preprocessors (Sass, Stylus, and Less)
@@ -17,24 +34,18 @@
 - All core Node.js modules (assert, path, fs, etc) are excluded
 - Will traverse child dependencies automatically
 
-Read the [changelog](CHANGELOG.md) for latest changes.
-
-> I've worked with Madge on my free time for the last couple of years and it's been a great experience. It started as an experiment but turned out to be a very useful tool for many developers. I have many ideas for the project and it would definitely be easier to dedicate more time to it with some [financial support](#donations-%EF%B8%8F) 🙏
->
-> Regardless of your contribution, thanks for your support!
-
 ## Examples
 
-> Graph generated from madge's own code and dependencies.
+> Dependency graph of the original [Madge project](https://github.com/pahen/madge).
 
-<a href="http://pahen.github.io/madge/madge.svg">
-  <img alt="graph" src="http://pahen.github.io/madge/madge.svg" width="888"/>
+<a href="https://pahen.github.io/madge/madge.svg">
+  <img alt="graph" src="https://pahen.github.io/madge/madge.svg" width="888"/>
 </a>
 
 > A graph with circular dependencies. Blue has dependencies, green has no dependencies, and red has circular dependencies.
 
-<a href="http://pahen.github.io/madge/simple.svg">
-  <img alt="graph-circular" src="http://pahen.github.io/madge/simple.svg" width="300"/>
+<a href="https://pahen.github.io/madge/simple.svg">
+  <img alt="graph-circular" src="https://pahen.github.io/madge/simple.svg" width="300"/>
 </a>
 
 ## See it in action
@@ -46,7 +57,30 @@ Read the [changelog](CHANGELOG.md) for latest changes.
 # Installation
 
 ```sh
-npm -g install madge
+npm install --global madge-ts6
+```
+
+This fork keeps the `madge` command. It uses its own TypeScript 6 API to
+read `tsconfig.json` and inherited settings. We test projects with TypeScript
+5.4.4, 6.0.3 and 7.0.2. Analysis of TypeScript 7-only syntax or options is
+not guaranteed.
+
+### Local installation with TypeScript 7
+
+If your project installs `typescript@7` directly, use a nested installation.
+With npm's default layout, `ts-api-utils` can load the project's TypeScript 7
+package, which lacks the compiler API needed by the dependency analyzer.
+
+```sh
+npm install --save-dev --install-strategy=nested madge-ts6
+```
+
+If other tools also need the TypeScript 6 API, use
+[Microsoft's side-by-side setup](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/).
+This works with npm's default layout and keeps `tsc` on TypeScript 7.
+
+```sh
+npm install --save-dev madge-ts6 @typescript/native-7@npm:typescript@7.0.2 typescript@npm:@typescript/typescript6@6.0.2
 ```
 
 ## Graphviz (optional)
@@ -82,7 +116,7 @@ apt-get install graphviz
 > Returns an `Object` with all dependencies.
 
 ```javascript
-const madge = require("madge");
+const madge = require("madge-ts6");
 
 madge("path/to/app.js").then((res) => {
 	console.log(res.obj());
@@ -94,7 +128,7 @@ madge("path/to/app.js").then((res) => {
 > Returns an `Object` of warnings.
 
 ```javascript
-const madge = require("madge");
+const madge = require("madge-ts6");
 
 madge("path/to/app.js").then((res) => {
 	console.log(res.warnings());
@@ -106,7 +140,7 @@ madge("path/to/app.js").then((res) => {
 > Returns an `Array` of all modules that have circular dependencies.
 
 ```javascript
-const madge = require("madge");
+const madge = require("madge-ts6");
 
 madge("path/to/app.js").then((res) => {
 	console.log(res.circular());
@@ -118,7 +152,7 @@ madge("path/to/app.js").then((res) => {
 > Returns an `Object` with only circular dependencies.
 
 ```javascript
-const madge = require("madge");
+const madge = require("madge-ts6");
 
 madge("path/to/app.js").then((res) => {
 	console.log(res.circularGraph());
@@ -130,7 +164,7 @@ madge("path/to/app.js").then((res) => {
 > Returns an `Array` of all modules that depend on a given module.
 
 ```javascript
-const madge = require("madge");
+const madge = require("madge-ts6");
 
 madge("path/to/app.js").then((res) => {
 	console.log(res.depends("lib/log.js"));
@@ -142,7 +176,7 @@ madge("path/to/app.js").then((res) => {
 > Return an `Array` of all modules that no one is depending on.
 
 ```javascript
-const madge = require("madge");
+const madge = require("madge-ts6");
 
 madge("path/to/app.js").then((res) => {
 	console.log(res.orphans());
@@ -154,7 +188,7 @@ madge("path/to/app.js").then((res) => {
 > Return an `Array` of all modules that have no dependencies.
 
 ```javascript
-const madge = require("madge");
+const madge = require("madge-ts6");
 
 madge("path/to/app.js").then((res) => {
 	console.log(res.leaves());
@@ -166,7 +200,7 @@ madge("path/to/app.js").then((res) => {
 > Returns a `Promise` resolved with a DOT representation of the module dependency graph. Set `circularOnly` to only include circular dependencies.
 
 ```javascript
-const madge = require("madge");
+const madge = require("madge-ts6");
 
 madge("path/to/app.js")
 	.then((res) => res.dot())
@@ -180,7 +214,7 @@ madge("path/to/app.js")
 > Write the graph as an image to the given image path. Set `circularOnly` to only include circular dependencies. The [image format](http://www.graphviz.org/content/output-formats) to use is determined from the file extension. Returns a `Promise` resolved with a full path to the written image.
 
 ```javascript
-const madge = require("madge");
+const madge = require("madge-ts6");
 
 madge("path/to/app.js")
 	.then((res) => res.image("path/to/image.svg"))
@@ -194,7 +228,7 @@ madge("path/to/app.js")
 > Return a `Promise` resolved with the XML SVG representation of the dependency graph as a `Buffer`.
 
 ```javascript
-const madge = require("madge");
+const madge = require("madge-ts6");
 
 madge("path/to/app.js")
 	.then((res) => res.svg())
@@ -510,7 +544,7 @@ This project exists thanks to all the people who contribute.
 <img src="https://opencollective.com/madge/contributors.svg?width=890&button=false" alt="Contributors"/>
 </a>
 
-## Donations ❤️
+## Donations to the original Madge project ❤️
 
 Thanks to the awesome people below for making donations! 🙏[Donate](https://paypal.me/pahen)
 
